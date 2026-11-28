@@ -1,7 +1,7 @@
 mailmcp — END USER LICENSE AGREEMENT (EULA)
 mailmcp — LICENČNÍ SMLOUVA S KONCOVÝM UŽIVATELEM
 
-Version 1.2 of 29 September 2026.
+Version 1.3 of 28 November 2026.
 Licensor: Swinging Dogs s.r.o., company ID (IČO) 24825671, VAT ID CZ24825671,
 registered office Za Mototechnou 939/23, Stodůlky, 155 00 Prague 5, Czech
 Republic, entered in the Commercial Register kept by the Municipal Court in
@@ -33,10 +33,12 @@ Introduction
    d) "Licence Key" means a key issued by the Licensor that determines the
       Tier of a paid licence.
    e) "Running Installation" means one separately operated instance of the
-      Software able to serve Users or mailboxes (for example one server, one
-      deployment on a hosting platform or one installation in the Claude
-      Desktop application). Several processes or replicas of the same
-      deployment sharing one configuration form one Running Installation. A
+      Software with its own configuration, able to serve Users or mailboxes
+      (for example one deployment on a server or a hosting platform, or one
+      installation in the Claude Desktop application). Several processes or
+      replicas of the same deployment sharing one configuration form one
+      Running Installation; several instances with their own configurations
+      are several Running Installations, even when they run on one server. A
       temporary instance created solely for an upgrade, a backup or disaster
       recovery is not another Running Installation unless it is used for
       regular operation at the same time.
@@ -110,7 +112,10 @@ Introduction
    4.2 The Licensee may use and configure the built package for their
        licensed Running Installations. The Licensee's employees and
        contractors may administer the installation on the Licensee's
-       behalf under the same restrictions.
+       behalf under the same restrictions. A contractor who administers
+       Running Installations of several organizations as a service to them
+       (for example a managed IT service provider) needs the agreement
+       under Article 5.2.
    4.3 The Licensee may not decompile, reverse-engineer, modify or
        otherwise interfere with the Software beyond what Section 66 of Act
        No. 121/2000 Coll., the Czech Copyright Act, permits a lawful user.
@@ -138,7 +143,10 @@ Introduction
           IT service provider or a call centre);
        b) make the functionality of the Software available to third
           parties;
-       c) operate the Software as a hosted or managed service.
+       c) operate the Software as a hosted or managed service;
+       d) operate, itself or through others, Running Installations for
+          several organizations as a service to them, even where each of
+          those organizations has acquired its own licence.
    5.3 Article 5.2 does not restrict the use of the Software for the
        Licensee's own mailboxes and for the mailboxes of the persons who
        belong to the Licensee's organization under Article 2.4.
@@ -260,7 +268,7 @@ Introduction
 ČESKY (rozhodný originál)
 ──────────────────────────────────────────────────────────────────────────
 
-Verze 1.2 ze dne 29. 9. 2026.
+Verze 1.3 ze dne 28. 11. 2026.
 Česká verze je rozhodná; anglický text výše je překlad.
 Poskytovatel: Swinging Dogs s.r.o., IČO 24825671, DIČ CZ24825671, se sídlem
 Za Mototechnou 939/23, Stodůlky, 155 00 Praha 5, zapsaná v obchodním
@@ -284,10 +292,12 @@ e-mail info@swingingdogs.com (dále „Poskytovatel“).
    d) „Licenční klíč“ je klíč vydaný Poskytovatelem, který určuje Úroveň
       placené licence.
    e) „Běžící instalace“ je jedna samostatně provozovaná instance Softwaru
-      schopná obsluhovat Uživatele nebo poštovní schránky (například jeden
-      server, jedno nasazení na hostingové platformě nebo jedna instalace
-      v aplikaci Claude Desktop). Více procesů nebo replik téhož nasazení se
-      společnou konfigurací tvoří jednu Běžící instalaci. Dočasná instance
+      s vlastní konfigurací schopná obsluhovat Uživatele nebo poštovní
+      schránky (například jedno nasazení na serveru nebo na hostingové
+      platformě nebo jedna instalace v aplikaci Claude Desktop). Více procesů
+      nebo replik téhož nasazení se společnou konfigurací tvoří jednu Běžící
+      instalaci; více instancí s vlastními konfiguracemi tvoří více Běžících
+      instalací, i když běží na jednom serveru. Dočasná instance
       vytvořená výhradně pro aktualizaci, zálohu nebo obnovu po havárii není
       další Běžící instalací, pokud se současně nepoužívá k běžnému provozu.
    f) „Spotřebitel“ je Nabyvatel, který je fyzickou osobou a jedná mimo
@@ -358,7 +368,9 @@ e-mail info@swingingdogs.com (dále „Poskytovatel“).
    4.2 Nabyvatel smí sestavený balíček užívat a konfigurovat pro své
        licencované Běžící instalace. Správu instalace mohou jeho jménem
        vykonávat jeho zaměstnanci a smluvní spolupracovníci za stejných
-       omezení.
+       omezení. Smluvní spolupracovník, který jako službu spravuje Běžící
+       instalace více organizací (například poskytovatel spravovaných IT
+       služeb), potřebuje smlouvu podle článku 5.2.
    4.3 Nabyvatel nesmí Software dekompilovat, zpětně analyzovat, upravovat
        ani do něj jinak zasahovat nad rámec, který oprávněnému uživateli
        dovoluje § 66 zákona č. 121/2000 Sb., autorského zákona.
@@ -382,7 +394,10 @@ e-mail info@swingingdogs.com (dále „Poskytovatel“).
           v rámci služby, kterou jim poskytuje (například jako agentura,
           poskytovatel spravovaných IT služeb nebo call centrum);
        b) zpřístupnit funkce Softwaru třetím osobám;
-       c) provozovat Software jako hostovanou nebo spravovanou službu.
+       c) provozovat Software jako hostovanou nebo spravovanou službu;
+       d) sám nebo prostřednictvím jiných provozovat jako službu Běžící
+          instalace pro více organizací, a to ani tehdy, pokud si každá
+          z nich nabyla vlastní licenci.
    5.3 Článek 5.2 neomezuje užití Softwaru pro vlastní poštovní schránky
        Nabyvatele a pro schránky osob, které podle článku 2.4 patří k jeho
        organizaci.

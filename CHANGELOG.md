@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.2 (2026-11-28)
+
+- Licence agreement (EULA) 1.3. IT service providers who run mailmcp for their clients need the partner agreement, even when each client buys its own licence (Articles 4.2 and 5.2 d); write to us for partner terms. A Running Installation is one instance with its own configuration, so several instances on one server need several licences (Article 1 e). Nothing changes for one organization using mailmcp for itself. The software is unchanged.
+
 ## 0.16.1 (2026-11-25)
 
 - Signing in again from Codex and other apps that run on your computer works. Such an app listens for the sign-in on a new local port each time, while its registration (for Codex, the metadata document at chatgpt.com) names the local address without that port, and the server refused it ("redirect_uri is not registered for this client"). A local (loopback) address may now use any port, as the OAuth rules for native apps require; its path must still match exactly, and web addresses still have to match exactly.
