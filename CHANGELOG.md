@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.3 (2026-11-30)
+
+- Drafts you finish in your own mail app edit the way that app's own messages do. The text is written line by line, as Apple Mail and Gmail write it, so Enter starts a new line instead of a paragraph gap. Lines that start with "- ", "* " or "•" become a real bulleted list, and two or more numbered lines a numbered one, so the list continues when you add an item. A single line such as "1. ledna …" stays plain text.
+- The subscribe button on us.mailmcp.ai takes you to the checkout on mailmcp.ai (it showed an error before). The subscription, the key and the token work on both servers.
+- Codex: a new section in the guide and in /llms.txt. Codex Work chats do not take the sign-in of a server added in the Codex app and report "Auth required"; add mailmcp in ChatGPT, which Work chats use, or put the token in ~/.codex/config.toml as a header.
+- Reading a message from a mail server that sends the wrong header for a part nested inside another (seen on GreenMail, the test server) no longer shows the text still encoded ("P=C5=99…"): the part is decoded by the encoding the message structure names.
+- A refused request to /mcp logs one line with the kind of credential that came (none, user token, access token, other scheme) and the client name, never the credential itself. It tells a missing sign-in apart from a wrong token.
+
 ## 0.16.2 (2026-11-28)
 
 - Licence agreement (EULA) 1.3. IT service providers who run mailmcp for their clients need the partner agreement, even when each client buys its own licence (Articles 4.2 and 5.2 d); write to us for partner terms. A Running Installation is one instance with its own configuration, so several instances on one server need several licences (Article 1 e). Nothing changes for one organization using mailmcp for itself. The software is unchanged.
