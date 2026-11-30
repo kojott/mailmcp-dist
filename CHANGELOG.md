@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.4 (2026-11-30)
+
+- A support page with a contact form at mailmcp.ai/support. The message goes by e-mail to support@mailmcp.ai and is not stored on the server. Bots are kept out without a third party: your browser solves a short puzzle while you type (no cookies, no reCAPTCHA), and each address can send a few messages an hour. Self-hosted copies link the page on mailmcp.ai.
+- The support address is now support@mailmcp.ai everywhere: pages, key e-mails, the privacy policy and the catalog listings. The "Contact" link in the footer leads to the new page.
+- The privacy policy says what the form sends and where, and how long support messages are kept.
+
 ## 0.16.3 (2026-11-30)
 
 - Drafts you finish in your own mail app edit the way that app's own messages do. The text is written line by line, as Apple Mail and Gmail write it, so Enter starts a new line instead of a paragraph gap. Lines that start with "- ", "* " or "•" become a real bulleted list, and two or more numbered lines a numbered one, so the list continues when you add an item. A single line such as "1. ledna …" stays plain text.
