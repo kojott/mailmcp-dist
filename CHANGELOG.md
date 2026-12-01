@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.5 (2026-11-30)
+
+- The second sending choice on the setup page now says what it does: "the assistant only prepares the message, I send it". The assistant sends nothing by itself; every message is saved to Drafts in your mailbox and you send it from your own mail after checking it. Once an app offers a verified confirmation dialog, you can confirm right there too.
+- In that mode the setup page fills "Allowed recipients" with * (anyone), since nothing leaves without you anyway, and refuses to save an empty list. Before, an empty list made the assistant refuse with "send_allowlist is empty" instead of saving a draft. Leaving the mode clears a bare *, so the assistant never sends to anyone by itself unless you type it. To change an existing token, save it again on the setup page and replace the token in every assistant.
+- A token made before this change answers with a clear message: save the message as a draft, or put * into Allowed recipients.
+
 ## 0.16.4 (2026-11-30)
 
 - A support page with a contact form at mailmcp.ai/support. The message goes by e-mail to support@mailmcp.ai and is not stored on the server. Bots are kept out without a third party: your browser solves a short puzzle while you type (no cookies, no reCAPTCHA), and each address can send a few messages an hour. Self-hosted copies link the page on mailmcp.ai.
