@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.6 (2026-12-22)
+
+- mailmcp.ai now runs on our own server in Germany (Hetzner Online GmbH, Falkenstein) instead of Vercel. Tokens, connectors, subscriptions and addresses stay the same; there is nothing to do. The server keeps no request log and writes no IP addresses to its logs. The privacy policy, the statistics page and the audit say so. The US server us.mailmcp.ai stays on Vercel.
+- Node and Docker: on a restart or an update the server finishes the requests in flight before it stops (up to 55 seconds, MAILMCP_SHUTDOWN_GRACE_MS).
+- Node and Docker: MAILMCP_SHUTDOWN_DRAIN_MS (off by default) makes /health answer 503 for that long before a stopping server closes its port, so a load balancer moves requests to another copy first.
+- Node and Docker: MAILMCP_MAX_RUNTIMES sets how many people's mailbox connections one process keeps open at a time (default 100).
+- Node and Docker: idle connections stay open for 75 seconds instead of 5, so a reverse proxy in front (Caddy, nginx) no longer gets an occasional 502.
+- When Microsoft refuses to renew an Outlook sign-in, the server log names Microsoft's error code, so an expired sign-in is easy to tell from a revoked one.
+
 ## 0.16.5 (2026-11-30)
 
 - The second sending choice on the setup page now says what it does: "the assistant only prepares the message, I send it". The assistant sends nothing by itself; every message is saved to Drafts in your mailbox and you send it from your own mail after checking it. Once an app offers a verified confirmation dialog, you can confirm right there too.
