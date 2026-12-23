@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.7 (2026-12-23)
+
+- Node and Docker: every log message is one line of limited length. Text that comes from a user or a mail server (an account name, a server's refusal) can no longer start a log line of its own that looks like one of ours.
+- mailmcp.ai: prepared for running on two servers. People and mailboxes are counted once across both; the privacy policy now says that the hashes used for counting are deleted within two days after the day or month ends (until now right after it).
+
 ## 0.16.6 (2026-12-22)
 
 - mailmcp.ai now runs on our own server in Germany (Hetzner Online GmbH, Falkenstein) instead of Vercel. Tokens, connectors, subscriptions and addresses stay the same; there is nothing to do. The server keeps no request log and writes no IP addresses to its logs. The privacy policy, the statistics page and the audit say so. The US server us.mailmcp.ai stays on Vercel.
