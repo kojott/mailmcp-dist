@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.8 (2026-12-24)
+
+- mailmcp.ai: protection against floods of requests from one address. For now it only counts and tells us; it blocks nothing. Connected assistants are never limited by address, because ChatGPT and Claude bring many people from the same addresses.
+- Own servers: the same guard can be switched on with MAILMCP_FLOOD_GUARD (`count` reports once a minute in the log, `on` answers 429). It is off by default.
+
 ## 0.16.7 (2026-12-23)
 
 - Node and Docker: every log message is one line of limited length. Text that comes from a user or a mail server (an account name, a server's refusal) can no longer start a log line of its own that looks like one of ours.
