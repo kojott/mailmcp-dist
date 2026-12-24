@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.9 (2026-12-24)
+
+- When the mail provider has an outage, the assistant now says so and tells you to keep your password. Until now an outage at the provider (Yahoo and AOL on 2026-12-24) was reported as a wrong password, with the advice to create a new one. If you deleted the old app password that day, put the new one into your token; otherwise there is nothing to do.
+- Gmail sometimes turns a login down without a reason ("Lookup failed"). The message now says that, instead of claiming that the password is wrong.
+- Saving drafts in a slow mailbox: when the clean-up of old mailmcp records takes too long, it pauses for 15 minutes instead of holding up every draft by up to 3 seconds.
+
 ## 0.16.8 (2026-12-24)
 
 - mailmcp.ai: protection against floods of requests from one address. For now it only counts and tells us; it blocks nothing. Connected assistants are never limited by address, because ChatGPT and Claude bring many people from the same addresses.
