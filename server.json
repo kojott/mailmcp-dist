@@ -3,7 +3,7 @@
   "name": "ai.mailmcp/mailmcp",
   "title": "mailmcp",
   "description": "Your mailboxes in ChatGPT and Claude: Gmail, iCloud, Fastmail, any IMAP. Passwords stay yours.",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "websiteUrl": "https://mailmcp.ai",
   "repository": {
     "url": "https://github.com/kojott/mailmcp-dist",
@@ -27,9 +27,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/kojott/mailmcp-dist/releases/download/v0.17.0/mailmcp.mcpb",
-      "version": "0.17.0",
-      "fileSha256": "21edb2250741ebd29b0e043810cc0d9a7327c722a8a13643501816f888173a60",
+      "identifier": "https://github.com/kojott/mailmcp-dist/releases/download/v0.18.0/mailmcp.mcpb",
+      "version": "0.18.0",
+      "fileSha256": "56c2f43ec52b7388871dff3241e11227e1861069113a14a4c4bb76316410bd45",
       "transport": {
         "type": "stdio"
       }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.0 (2027-01-01)
+
+- mailmcp.ai: the encrypted part of a token now carries the day you made your first one, so that we can count how many new people keep using the service. We keep numbers only, see mailmcp.ai/privacy. Your own server and Claude Desktop neither write nor use it. Existing tokens keep working; there is nothing to do.
+
 ## 0.17.0 (2026-12-31)
 
 - Connecting a mailbox now happens in the window that ChatGPT or Claude opens. Enter your e-mail address and mailmcp finds the mail servers; Gmail gets the three steps to an app password, Outlook signs in at Microsoft. The server signs in to the mailbox at once, so a wrong password shows up there and not later in the chat. No token to create first and carry between tabs.
