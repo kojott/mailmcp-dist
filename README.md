@@ -47,15 +47,15 @@ Use mailmcp when you have more than one mailbox, a provider without an official 
    # without Docker: node dist/node.js with the same variables
    ```
 
-3. **Open `https://<your-server>/start`** and follow it: on the setup page pick the provider, paste the e-mail and the app password, tick what the assistant may do (reading is on by default; drafts are a good second step; sending only with an allowlist of recipients). The page encrypts the password in your browser and hands you one token.
+3. **Add the server to your assistant.** ChatGPT → Plugins → Add → Add custom MCP server → Server URL `https://<your-server>/mcp`, OAuth; claude.ai → Plugins → Add → Add custom connector. `https://<your-server>/start` has the steps with every click.
 
-4. **Connect.** ChatGPT → Settings → Apps → Create → URL `https://<your-server>/mcp`; claude.ai → Settings → Connectors → Add custom connector. Sign in with the token. Then ask: *"List my mail accounts."*
+4. **Connect your mailboxes in the window that opens.** Enter the address and the app password (or sign in at Microsoft); the page encrypts them in your browser and the server signs in once to check them. Reading and drafts are on, sending is off until you turn it on. Save the backup under a password and finish. Then ask in a new chat: *"List my mail accounts."* Programs that take a token instead (Claude Code, Cursor) get one on `https://<your-server>/setup`.
 
-<p align="center"><img src="assets/setup.png" alt="The setup page: provider, e-mail, app password, permissions. The password is encrypted before it leaves the browser." width="88%"></p>
+<p align="center"><img src="assets/setup.png" alt="The long setup form (/setup/advanced): provider, e-mail, app password, permissions. The password is encrypted before it leaves the browser." width="88%"></p>
 
-**Try it without deploying.** The shared server at [mailmcp.ai/setup](https://mailmcp.ai/setup) runs this same code; create a token there and connect. The operator of any shared server can technically see your configuration while it serves your requests, which is why companies run their own.
+**Try it without deploying.** The shared server runs this same code: add `https://mailmcp.ai/mcp` to your assistant ([steps](https://mailmcp.ai/start)). The operator of any shared server can technically see your configuration while it serves your requests, which is why companies run their own.
 
-**Claude Desktop, no server.** Download `mailmcp.mcpb` from the [latest release](https://github.com/kojott/mailmcp-dist/releases/latest), open it in Claude Desktop, paste the configuration from `/setup` → "Values for your own deployment".
+**Claude Desktop, no server.** Download `mailmcp.mcpb` from the [latest release](https://github.com/kojott/mailmcp-dist/releases/latest), open it in Claude Desktop, paste the configuration from `/setup/advanced` → "Values for your own deployment".
 
 Behind a reverse proxy set `MAILMCP_PUBLIC_URL` or `MAILMCP_TRUST_PROXY=1`. Company mail servers on private addresses need `MAILMCP_ALLOW_PRIVATE_MAIL_HOSTS=1`. Changing `MAILMCP_KEY` invalidates every token. All variables: [`.env.example`](.env.example).
 
@@ -81,7 +81,7 @@ Behind a reverse proxy set `MAILMCP_PUBLIC_URL` or `MAILMCP_TRUST_PROXY=1`. Comp
 
 These mailboxes have no password: Microsoft rejects password sign-in on most accounts. The user picks the provider **Outlook / Microsoft 365** on `/setup` and clicks **Sign in with Microsoft**. This needs your own Entra app registration (`MAILMCP_MS_CLIENT_ID`, steps below); without it the setup page offers no Microsoft sign-in. When your server's origin is a registered redirect URI (`MAILMCP_MS_REDIRECT=1`) the button opens a popup with the account picker; otherwise the page asks whether the user signs in with a personal account (Outlook.com, Hotmail) or a work or school account (Microsoft 365) and shows a short code to type at [microsoft.com/link](https://www.microsoft.com/link) or [login.microsoft.com/device](https://login.microsoft.com/device) respectively. Either way the sign-in sits behind your invite code (the device-code relay requires one even with `MAILMCP_OPEN_SIGNUP=1`), and your users see your app's name on the consent screen. No token reaches the vendor: your server runs the sign-in.
 
-What to tell your users: at most **three** Outlook mailboxes per token; the consented Microsoft permissions follow the capabilities they tick (`Mail.Read` for read-only, otherwise `Mail.ReadWrite` and `Mail.Send`), so widening them later needs a new sign-in; a sign-in lasts **about 90 days** (the date is on `/setup` and in `list_accounts` as `reauth_by`, and clients that refresh through our OAuth have it rolled automatically); changing the mailbox password does not end it, revoking the app at Microsoft does, for every token that used that account. Tenants that leave consent to administrators need a one-off approval at `https://login.microsoftonline.com/organizations/adminconsent?client_id=<your client id>`. Mail then flows over Microsoft Graph, so message ids are strings rather than numbers and labels are Outlook categories. Full guide: [mailmcp.ai/docs](https://mailmcp.ai/docs).
+What to tell your users: at most **three** Outlook mailboxes per token; the consented Microsoft permissions follow the capabilities they tick (`Mail.Read` for read-only, otherwise `Mail.ReadWrite` and `Mail.Send`), so widening them later needs a new sign-in; a sign-in lasts **about 90 days** (the date is in `list_accounts` as `reauth_by`, and clients that refresh through our OAuth have it rolled automatically); changing the mailbox password does not end it, revoking the app at Microsoft does, for every token that used that account. Tenants that leave consent to administrators need a one-off approval at `https://login.microsoftonline.com/organizations/adminconsent?client_id=<your client id>`. Mail then flows over Microsoft Graph, so message ids are strings rather than numbers and labels are Outlook categories. Full guide: [mailmcp.ai/docs](https://mailmcp.ai/docs).
 
 ### Your own Microsoft app registration
 
@@ -107,13 +107,13 @@ Every tool is gated by the permissions in the token, per mailbox:
 | modify | `modify_message` (flags, folders), `bulk_preview` / `bulk_apply` (bulk archive, mark read, label, move; a preview first, then exactly those messages), `set_followup`, `snooze`, `wake_snoozed` |
 | delete | `trash_message` and bulk trash; nothing is ever deleted permanently |
 
-Each mailbox also has a **protection level** for verification emails (Off, Basic, Standard, Strict, Custom; new mailboxes start at Standard): hidden mail stays out of every answer, and from Standard up codes and sign-in links in other mail are removed. It catches typical verification emails, not every possible one. Where your app supports MCP Apps, `triage`, `digest`, the draft tools and `bulk_preview` also show a clickable panel; switch the panels off per token on the setup page (or `MAILMCP_UI=off` over stdio).
+Each mailbox also has a **protection level** for verification emails (Off, Basic, Standard, Strict, Custom; new mailboxes start at Standard): hidden mail stays out of every answer, and from Standard up codes and sign-in links in other mail are removed. It catches typical verification emails, not every possible one. Where your app supports MCP Apps, `triage`, `digest`, the draft tools and `bulk_preview` also show a clickable panel; switch the panels off per token on `/setup/advanced` (or `MAILMCP_UI=off` over stdio).
 
 Every tool is listed to the client; a call the token does not permit fails with an error naming the missing permission.
 
 ## Security and data flow
 
-- **Credentials.** The setup page encrypts mailbox passwords in your browser into a split-key token. The server holds one master key, decrypts the configuration only while serving your request, keeps it in memory for at most 15 minutes after the last one, and has no database and no copy of your mail.
+- **Credentials.** The page that connects a mailbox encrypts its password in your browser into a split-key token. The server holds one master key, decrypts the configuration only while serving your request, keeps it in memory for at most 15 minutes after the last one, and has no database and no copy of your mail.
 - **What leaves the server.** IMAP/SMTP traffic to your mail provider and tool results to your assistant (so the AI vendor sees the results of every tool call, never the passwords). Licence verification is offline. The only request to the vendor is the daily update check with the usage statistics described below, and the Buy buttons link to the vendor.
 - **Prompt injection.** Message bodies are marked as untrusted data, hidden text is stripped and header fields are sanitized, which reduces the risk of instructions planted in an e-mail; it cannot make a model immune.
 - **Protocol.** OAuth 2.1 with PKCE, dynamic client registration and client metadata documents, encrypted tokens with replay guards, login throttling. Read-only defaults, send allowlists, no permanent deletion.
@@ -136,7 +136,7 @@ Switches (`1`, `true`, `yes` or `on`): `MAILMCP_NO_STATS=1` or `MAILMCP_STATS=0`
 
 | Free | Personal, €19 once | Unlimited, €149 once |
 | --- | --- | --- |
-| All tools included, up to 2 mailboxes in total per person (the server checks 2 per token; tokens created before 0.7.0 keep 5). Every message the assistant composes (drafts, sends, forwards) ends with "Sent with mailmcp.ai". | One user, up to 5 mailboxes in total whoever owns them, no signature, on your own server or in Claude Desktop. | One server for one organization (a company or a sole trader and its employees), unlimited users and mailboxes. |
+| All tools included, 1 mailbox, on mailmcp.ai, on your own server or in Claude Desktop (tokens and configurations created before 0.17.0 keep 2, tokens from before 0.7.0 keep 5). Every message the assistant composes (drafts, sends, forwards) ends with "Sent with mailmcp.ai". | One user, up to 5 mailboxes in total whoever owns them, no signature, on your own server or in Claude Desktop. | One server for one organization (a company or a sole trader and its employees), unlimited users and mailboxes. |
 
 All 0.x updates are included; a 1.0 upgrade may carry a fee, and 0.x keeps working. 14-day refund, no questions asked. Company deployment, €990: two hours of online onboarding on your Vercel or cloud, Unlimited licence included. Buy at [mailmcp.ai/pricing](https://mailmcp.ai/pricing): the key appears right after payment and Stripe e-mails the invoice.
 
@@ -152,7 +152,7 @@ Releases are tagged here and listed in [`CHANGELOG.md`](CHANGELOG.md). If you de
 
 **Google says the app-passwords setting "is not available for your account".** Turn on 2-Step Verification and reload; if it is still missing, an organisation policy or Advanced Protection is blocking app passwords.
 
-**I lost my token.** Tokens cannot be recovered. Create a new one on the setup page (with an edit password this time, so you can load and change it later) and swap it in your assistant.
+**I lost my backup, its password or my token.** None of them can be recovered. Assistants already connected keep working. To change something, connect the mailboxes again: disconnect mailmcp in the assistant, connect it, enter the mailboxes and save a new backup.
 
 **Can the assistant send mail on its own?** Only if you enabled sending, and only to addresses on the allowlist. Drafts are the safer default.
 
@@ -164,4 +164,4 @@ The licence agreement is in [`LICENSE`](LICENSE) (English translation first, the
 
 Guide for people: [mailmcp.ai/docs](https://mailmcp.ai/docs). Guide for assistants, paste the link into ChatGPT or Claude and let it walk you through: [mailmcp.ai/llms.txt](https://mailmcp.ai/llms.txt). Support: [jiridolejs.cz/kontakt](https://jiridolejs.cz/kontakt).
 
-<sub>Version 0.16.9. Made in Prague by <a href="https://jiridolejs.cz">Jiří Dolejš</a>.</sub>
+<sub>Version 0.17.0. Made in Prague by <a href="https://jiridolejs.cz">Jiří Dolejš</a>.</sub>

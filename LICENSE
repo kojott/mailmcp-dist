@@ -1,7 +1,7 @@
 mailmcp — END USER LICENSE AGREEMENT (EULA)
 mailmcp — LICENČNÍ SMLOUVA S KONCOVÝM UŽIVATELEM
 
-Version 1.3 of 28 November 2026.
+Version 1.4 of 31 December 2026.
 Licensor: Swinging Dogs s.r.o., company ID (IČO) 24825671, VAT ID CZ24825671,
 registered office Za Mototechnou 939/23, Stodůlky, 155 00 Prague 5, Czech
 Republic, entered in the Commercial Register kept by the Municipal Court in
@@ -57,16 +57,23 @@ Introduction
        right to grant sublicences. A licence to a paid Tier arises upon
        payment of the licence fee; a licence to the Free Tier arises upon
        installation of the Software.
-   2.2 Free: without a Licence Key and free of charge; each natural person
-       may use at most 2 different mailboxes in total in the Free Tier,
-       across all Running Installations (including the Hosted Service),
-       configurations and user tokens; a mailbox counts once however many
-       tokens contain it. A Free user token created before version 0.7.0
-       keeps the limit it was created with: its User may use up to
-       5 different mailboxes in total; the 2-mailbox total applies to Free
-       tokens and Running Installations created from version 0.7.0 on.
-       Every message the Software composes carries the "Sent with
-       mailmcp.ai" signature under Article 6.
+   2.2 Free: without a Licence Key and free of charge; each natural person may
+       use 1 mailbox in total in the Free Tier, across all Running
+       Installations (including the Hosted Service), configurations and user
+       tokens. A Free user token or configuration created before version
+       0.17.0 keeps the limit it was created with: its User may use up to 2
+       different mailboxes in total; a mailbox counts once however many tokens
+       or configurations contain it. A Free user token created before version
+       0.7.0 keeps the limit it was created with: its User may use up to 5
+       different mailboxes in total. A token or configuration that replaces an
+       earlier one on the setup page or in the connection window keeps the
+       limit of the one it replaces,
+       and a token that has carried a subscription key of the Hosted Service
+       allows up to 2 mailboxes there after the subscription ends, or the
+       higher limit of the token it replaces. An additional token or
+       configuration does not raise the total of its User.
+       Every message the Software composes carries the "Sent with mailmcp.ai"
+       signature under Article 6.
    2.3 Personal: one Running Installation whose only User is one natural
        person, with at most 5 different mailboxes in total for that User
        across all Running Installations, configurations and user tokens; a
@@ -87,8 +94,8 @@ Introduction
        Installation at any time as long as the Licensee never operates more
        Running Installations of a paid Tier than they hold licences. The
        number of Running Installations in the Free Tier is not limited,
-       but the limit of 2 mailboxes per natural person under Article 2.2
-       applies in total across all of them.
+       but the limits per natural person under Article 2.2 apply in total
+       across all of them.
    2.6 Articles 3 and 8 do not apply to the Free Tier.
    2.7 Through Stripe Managed Payments, Stripe acts as the merchant of
        record for the relevant transaction and handles payment processing,
@@ -268,7 +275,7 @@ Introduction
 ČESKY (rozhodný originál)
 ──────────────────────────────────────────────────────────────────────────
 
-Verze 1.3 ze dne 28. 11. 2026.
+Verze 1.4 ze dne 31. 12. 2026.
 Česká verze je rozhodná; anglický text výše je překlad.
 Poskytovatel: Swinging Dogs s.r.o., IČO 24825671, DIČ CZ24825671, se sídlem
 Za Mototechnou 939/23, Stodůlky, 155 00 Praha 5, zapsaná v obchodním
@@ -313,16 +320,23 @@ e-mail info@swingingdogs.com (dále „Poskytovatel“).
        k užití Softwaru v rozsahu zvolené Úrovně, bez oprávnění udělit
        podlicenci. Licence k placené Úrovni vzniká zaplacením licenčního
        poplatku; licence k Úrovni Free vzniká instalací Softwaru.
-   2.2 Free: bez Licenčního klíče a bez úplaty; každá fyzická osoba smí
-       v Úrovni Free užívat nejvýše 2 různé poštovní schránky celkem, a to
-       napříč všemi Běžícími instalacemi (včetně Hostované služby),
-       konfiguracemi a uživatelskými tokeny; schránka se počítá jednou bez
-       ohledu na počet tokenů, v nichž je uvedena. Uživatelský token Free
-       vytvořený před verzí 0.7.0 si ponechává limit, se kterým byl
-       vytvořen: jeho Uživatel smí užívat nejvýše 5 různých schránek
-       celkem; limit 2 schránek celkem platí pro tokeny a Běžící instalace
-       Free vytvořené od verze 0.7.0. Každá zpráva, kterou Software
-       sestaví, nese podpis „Sent with mailmcp.ai“ podle článku 6.
+   2.2 Free: bez Licenčního klíče a bez úplaty; každá fyzická osoba smí v
+       Úrovni Free užívat celkem 1 poštovní schránku, a to napříč všemi
+       Běžícími instalacemi (včetně Hostované služby), konfiguracemi a
+       uživatelskými tokeny. Uživatelský token nebo konfigurace Free vytvořené
+       před verzí 0.17.0 si ponechávají limit, se kterým byly vytvořeny:
+       jejich Uživatel smí užívat nejvýše 2 různé schránky celkem; schránka se
+       počítá jednou bez ohledu na počet tokenů a konfigurací, v nichž je
+       uvedena. Uživatelský token Free vytvořený před verzí 0.7.0 si ponechává
+       limit, se kterým byl vytvořen: jeho Uživatel smí užívat nejvýše 5
+       různých schránek celkem. Token nebo konfigurace, které na stránce
+       nastavení nebo v okně připojení nahradí dřívější, si ponechávají limit toho, co nahradily, a
+       token, který nesl klíč předplatného Hostované služby, v ní po konci
+       předplatného umožňuje nejvýše 2 schránky, nebo vyšší limit tokenu,
+       který nahradil. Další token ani konfigurace celkový limit svého
+       Uživatele nezvyšují.
+       Každá zpráva, kterou Software sestaví, nese podpis „Sent with
+       mailmcp.ai“ podle článku 6.
    2.3 Personal: jedna Běžící instalace, jejímž jediným Uživatelem je jedna
        fyzická osoba, nejvýše s 5 různými poštovními schránkami celkem pro
        tohoto Uživatele, a to napříč všemi Běžícími instalacemi,
@@ -343,8 +357,8 @@ e-mail info@swingingdogs.com (dále „Poskytovatel“).
        Licenci lze kdykoli přenést na jinou Běžící instalaci, pokud
        Nabyvatel v žádném okamžiku neprovozuje více Běžících instalací
        placené Úrovně, než kolik licencí má. Počet Běžících instalací
-       v Úrovni Free omezen není, limit 2 schránek na fyzickou osobu podle
-       článku 2.2 však platí celkem napříč všemi z nich.
+       v Úrovni Free omezen není, limity na fyzickou osobu podle článku 2.2
+       však platí celkem napříč všemi z nich.
    2.6 Na Úroveň Free se nevztahují články 3 a 8.
    2.7 Stripe prostřednictvím služby Stripe Managed Payments vystupuje ve
        vztahu k příslušné transakci jako merchant of record a zajišťuje

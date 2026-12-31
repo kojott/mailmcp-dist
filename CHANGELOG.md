@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.17.0 (2026-12-31)
+
+- Connecting a mailbox now happens in the window that ChatGPT or Claude opens. Enter your e-mail address and mailmcp finds the mail servers; Gmail gets the three steps to an app password, Outlook signs in at Microsoft. The server signs in to the mailbox at once, so a wrong password shows up there and not later in the chat. No token to create first and carry between tabs.
+- At the end you save a backup: a file that opens your connection next time, on another assistant or to add a mailbox. It is locked with a password you choose. Nobody can recover a forgotten one; the assistants already connected keep working, and to change something you connect the mailboxes again.
+- An assistant may stop waiting when the window stays open for long (Claude did after 30 minutes in our trial). The window then says so before you click Finish: save the backup first, and if the assistant reports an error, connect again and open it.
+- "I already use mailmcp" takes the backup or a token from any earlier version. Existing tokens and connected assistants keep working as they are; there is nothing to do.
+- The window says which address gets access to your mail and warns before one we do not know. In a newly connected mailbox the assistant reads and saves drafts; sending is off.
+- /setup is the same page for programs that take a token (Claude Code, Cursor). The long form with every option, and the values for your own server or Claude Desktop, moved to /setup/advanced.
+- A subscription key can be added in the window or on /setup. On a token it can be replaced without the edit password, as before.
+- Everything is in Czech and English and laid out for a phone as well as a computer.
+- When a subscription ends, the mailboxes that fit the free plan can be changed without a new key.
+- mailmcp.ai: the cookie that protects the sign-in page is now bound to this one host also behind our proxy.
+- Self-hosted servers: MAILMCP_CONNECT_WIZARD=0 brings back the former sign-in page and /setup. A server older than 0.17.0 cannot open a backup made here.
+- The free plan is now 1 mailbox for new users, on mailmcp.ai, on your own server and in Claude Desktop, still without a time limit. Nothing changes for existing users: a token created before this version keeps its 2 free mailboxes (5 for tokens from before 0.7.0), also after editing it or opening it in the window, and a second mailbox can still be added to it. When you connect the mailboxes again, open the old token first; without its edit password this works too. Whoever has had a subscription keeps 2 free mailboxes after it ends.
+- Own servers and Claude Desktop: a configuration (MAILMCP_CONFIG) made before this version keeps 2 free mailboxes, also after an update and after editing it on the setup page. The setup page marks new configurations.
+- mailmcp.ai/setup/advanced: a Personal or Unlimited key can now be pasted there. It lets you enter up to 5 mailboxes (or any number) for Claude Desktop or your own server; until now the page stopped at the free limit.
+- Claude Desktop: the licence key field of the extension is optional; leave it empty for the free plan.
+- The licence agreement (EULA 1.4, Article 2.2) and the terms of mailmcp.ai say the same.
+- The full setup form (/setup/advanced): "Add another mailbox" stays visible at the limit and explains it when you click. After editing a token the page reminds you to replace it in every assistant. If you paste your old token and forget to press Load, the page stops and says so instead of creating a token without your earlier mailboxes. When loading fails, the reason now appears next to the button, and a mistyped edit password asks you to try again.
+- The full setup form, too, says at once whether each mailbox lets the server in. After it makes a token, the server signs in to every mailbox once, reads nothing and signs out; a refused password, switched-off IMAP or an unreachable server shows up under the token, in plain words for your provider, instead of later in the chat. The token itself is the same and works whatever the check says.
+- When a mailbox refuses a sign-in for another reason than the password (IMAP switched off, too many connections, a bad certificate), the assistant now names that reason instead of a wrong password.
+- A connection to a mail server is closed at once after a refused sign-in; before, it stayed open until the mail server dropped it.
+
 ## 0.16.9 (2026-12-24)
 
 - When the mail provider has an outage, the assistant now says so and tells you to keep your password. Until now an outage at the provider (Yahoo and AOL on 2026-12-24) was reported as a wrong password, with the advice to create a new one. If you deleted the old app password that day, put the new one into your token; otherwise there is nothing to do.
